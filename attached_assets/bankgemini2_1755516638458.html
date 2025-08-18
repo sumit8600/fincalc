@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="meta-description" content="Free Loan EMI Calculator for all Indian Banks and SIP Calculator for Mutual Funds. Calculate EMI, compare loans, and plan your investments.">
+    <title id="page-title">Loan EMI Calculator & SIP Calculator India - FinCalc</title>
+    <link rel="canonical" href="https://yourwebsite.com/">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#10B981', // Emerald green for a fresh finance feel
+                        secondary: '#4F46E5', // Indigo for buttons and accents
+                        bg: '#F3F4F6', // Light gray background
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js CDN for SIP chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- MathJax for LaTeX formulas -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- JSON-LD for FAQPage structured data -->
+    <script type="application/ld+json" id="faq-schema"></script>
+    
+    <!-- Robots.txt and Sitemap.xml placeholders -->
+    <meta name="robots" content="index, follow">
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+</head>
+<body class="bg-bg text-gray-800 font-sans leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <a href="#" onclick="showPage('home')" class="text-xl font-bold text-gray-900 tracking-tight">FinCalc</a>
+            <div class="flex items-center space-x-4">
+                <!-- Loan Dropdown Menu -->
+                <div class="relative group">
+                    <button class="text-gray-600 hover:text-primary transition duration-300 inline-flex items-center">
+                        Loans
+                        <svg class="ml-1 h-5 w-5 text-gray-400 group-hover:text-primary transition duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div class="absolute z-10 hidden group-hover:block bg-white shadow-lg rounded-md mt-2 py-1 w-48">
+                        <a href="#" onclick="showLoanPage('home-loan')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition duration-150">Home Loan</a>
+                        <a href="#" onclick="showLoanPage('personal-loan')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition duration-150">Personal Loan</a>
+                        <a href="#" onclick="showLoanPage('vehicle-loan')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition duration-150">Vehicle Loan</a>
+                        <a href="#" onclick="showLoanPage('business-loan')" class="block px-4 py-2 text-gray-700 hover:bg-gray-100 transition duration-150">Business Loan</a>
+                    </div>
+                </div>
+
+                <a href="#" onclick="showPage('emi-calculator')" class="text-gray-600 hover:text-primary transition duration-300">EMI Calculator</a>
+                <a href="#" onclick="showPage('sip-calculator')" class="text-gray-600 hover:text-primary transition duration-300">SIP Calculator</a>
+                <a href="#" onclick="showPage('blog-list')" class="text-gray-600 hover:text-primary transition duration-300">Blog</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- All page sections are hidden by default and shown via JavaScript -->
+        <!-- Homepage Section -->
+        <section id="home" class="page-section">
+            <!-- Hero Section -->
+            <div class="text-center py-16 sm:py-24">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900 mb-4">
+                    Loan EMI Calculator & SIP Calculator India
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                    Free Loan EMI Calculator for all Indian Banks and SIP Calculator for Mutual Funds. Calculate EMI, compare loans, and plan your investments.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button onclick="showPage('emi-calculator')" class="px-6 py-3 bg-primary text-white font-semibold rounded-full shadow-lg hover:bg-emerald-600 transition duration-300 transform hover:scale-105">
+                        Calculate Your EMI
+                    </button>
+                    <button onclick="showPage('sip-calculator')" class="px-6 py-3 bg-secondary text-white font-semibold rounded-full shadow-lg hover:bg-indigo-600 transition duration-300 transform hover:scale-105">
+                        Plan Your SIP
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calculator Cards Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-12">
+                <!-- Loan EMI Calculator Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Loan EMI Calculator</h2>
+                    <p class="text-gray-600 mb-6">Easily calculate your loan EMI for home loans, car loans, and personal loans from any bank.</p>
+                    <div class="flex justify-end">
+                        <button onclick="showPage('emi-calculator')" class="px-6 py-2 bg-primary text-white font-semibold rounded-full shadow-md hover:bg-emerald-600 transition duration-300">
+                            Calculate
+                        </button>
+                    </div>
+                </div>
+                <!-- SIP Calculator Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">SIP Calculator</h2>
+                    <p class="text-gray-600 mb-6">Estimate the maturity amount of your SIP investments and plan for your future financial goals.</p>
+                    <div class="flex justify-end">
+                        <button onclick="showPage('sip-calculator')" class="px-6 py-2 bg-secondary text-white font-semibold rounded-full shadow-md hover:bg-indigo-600 transition duration-300">
+                            Calculate
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Affiliate Banners Section -->
+            <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-200 my-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Compare Credit Cards & Loans</h2>
+                <div class="text-center text-gray-600">
+                    <p class="mt-4 text-sm text-gray-400">Sponsored content</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loan Calculator Sections (New) -->
+        <section id="loan-calculator-page" class="page-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 mb-8 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4" id="loan-calc-h1">Loan EMI Calculator</h1>
+                <p class="text-lg text-gray-600 mb-8" id="loan-calc-description">Calculate your monthly EMI, total interest, and total amount payable for any loan. Simply enter the loan amount, interest rate, and tenure.</p>
+                
+                <!-- Calculator Inputs -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="loan-amount-new" class="block text-gray-700 font-medium mb-1">Loan Amount (₹)</label>
+                        <input type="number" id="loan-amount-new" placeholder="e.g., 500000" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div>
+                        <label for="interest-rate-new" class="block text-gray-700 font-medium mb-1">Interest Rate (%)</label>
+                        <input type="number" id="interest-rate-new" placeholder="e.g., 8.5" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div>
+                        <label for="loan-tenure-new" class="block text-gray-700 font-medium mb-1">Loan Tenure</label>
+                        <div class="flex rounded-lg border border-gray-300">
+                            <input type="number" id="loan-tenure-new" placeholder="e.g., 10" class="flex-1 p-3 rounded-l-lg border-none focus:ring-0 focus:border-0 transition duration-300">
+                            <select id="tenure-unit-new" class="p-3 bg-gray-100 rounded-r-lg border-l border-gray-300">
+                                <option value="years">Years</option>
+                                <option value="months">Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button onclick="calculateNewEMI()" class="w-full px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-emerald-600 transition duration-300">
+                            Calculate EMI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calculation Results -->
+                <div id="loan-results-new" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Monthly EMI</h2>
+                        <p class="text-2xl font-bold text-primary" id="emi-result-new">₹ 0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Total Interest Payable</h2>
+                        <p class="text-2xl font-bold text-gray-900" id="total-interest-result-new">₹ 0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Total Amount Payable</h2>
+                        <p class="text-2xl font-bold text-gray-900" id="total-payable-result-new">₹ 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div id="loan-faq-section-new" class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 mb-8 border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+                <div id="loan-faq-content-new" class="space-y-4">
+                    <!-- FAQ items will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Existing Loan EMI Calculator Section (Kept for direct link from home) -->
+        <section id="emi-calculator" class="page-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 mb-8 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4" id="emi-calc-h1">Loan EMI Calculator</h1>
+                <p class="text-lg text-gray-600 mb-8" id="emi-calc-description">Calculate your monthly EMI, total interest, and total amount payable for any loan. Simply enter the loan amount, interest rate, and tenure.</p>
+                
+                <!-- Calculator Inputs -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="loan-amount" class="block text-gray-700 font-medium mb-1">Loan Amount (₹)</label>
+                        <input type="number" id="loan-amount" placeholder="e.g., 500000" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div>
+                        <label for="interest-rate" class="block text-gray-700 font-medium mb-1">Interest Rate (%)</label>
+                        <input type="number" id="interest-rate" placeholder="e.g., 8.5" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div>
+                        <label for="loan-tenure" class="block text-gray-700 font-medium mb-1">Loan Tenure</label>
+                        <div class="flex rounded-lg border border-gray-300">
+                            <input type="number" id="loan-tenure" placeholder="e.g., 10" class="flex-1 p-3 rounded-l-lg border-none focus:ring-0 focus:border-0 transition duration-300">
+                            <select id="tenure-unit" class="p-3 bg-gray-100 rounded-r-lg border-l border-gray-300">
+                                <option value="years">Years</option>
+                                <option value="months">Months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <button onclick="calculateEMI()" class="w-full px-6 py-3 bg-primary text-white font-semibold rounded-lg shadow-md hover:bg-emerald-600 transition duration-300">
+                            Calculate EMI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calculation Results -->
+                <div id="emi-results" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Monthly EMI</h2>
+                        <p class="text-2xl font-bold text-primary" id="emi-result">₹ 0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Total Interest Payable</h2>
+                        <p class="text-2xl font-bold text-gray-900" id="total-interest-result">₹ 0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Total Amount Payable</h2>
+                        <p class="text-2xl font-bold text-gray-900" id="total-payable-result">₹ 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 mb-8 border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions (FAQs)</h2>
+                <div class="space-y-4">
+                    <div class="border-b pb-4">
+                        <h3 class="font-semibold text-lg text-gray-800">What is EMI?</h3>
+                        <p class="text-gray-600 mt-2">EMI stands for Equated Monthly Installment. It is a fixed payment amount made by a borrower to a lender at a specified date each month.</p>
+                    </div>
+                    <div class="border-b pb-4">
+                        <h3 class="font-semibold text-lg text-gray-800">How is EMI calculated?</h3>
+                        <p class="text-gray-600 mt-2">The EMI formula is: EMI = [P × r × (1+r)^n] / [(1+r)^n - 1], where P is the principal loan amount, r is the monthly interest rate, and n is the number of months.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-gray-800">What factors affect my EMI?</h3>
+                        <p class="text-gray-600 mt-2">The EMI depends on three main factors: the principal loan amount, the interest rate, and the loan tenure. A higher loan amount or interest rate, or a shorter tenure, will result in a higher EMI.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Posts -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">How to reduce your EMI in India</h2>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">Learn effective strategies to lower your monthly loan installments and save money over time.</p>
+                    <a href="#" onclick="showPage('blog-emi-reduction')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">Best Home Loan Interest Rates 2025</h2>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">Compare home loan interest rates from top banks in India for the year 2025.</p>
+                    <a href="#" onclick="showPage('blog-home-loan')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">SIP vs Lump Sum: Which is Better for Wealth Creation?</h2>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">Discover the pros and cons of SIP and lump sum investments to make an informed choice.</p>
+                    <a href="#" onclick="showPage('blog-sip-vs-lump')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIP Calculator Section -->
+        <section id="sip-calculator" class="page-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 mb-8 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">SIP Calculator India</h1>
+                <p class="text-lg text-gray-600 mb-8">Calculate the estimated returns on your SIP investments and see the power of compounding in action.</p>
+
+                <!-- Calculator Inputs -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="monthly-investment" class="block text-gray-700 font-medium mb-1">Monthly Investment (₹)</label>
+                        <input type="number" id="monthly-investment" placeholder="e.g., 5000" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div>
+                        <label for="expected-rate" class="block text-gray-700 font-medium mb-1">Expected Return Rate (%)</label>
+                        <input type="number" id="expected-rate" placeholder="e.g., 12" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="duration-years" class="block text-gray-700 font-medium mb-1">Duration (Years)</label>
+                        <input type="number" id="duration-years" placeholder="e.g., 10" class="w-full p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-primary focus:border-transparent transition duration-300">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button onclick="calculateSIP()" class="w-full px-6 py-3 bg-secondary text-white font-semibold rounded-lg shadow-md hover:bg-indigo-600 transition duration-300">
+                            Calculate SIP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calculation Results -->
+                <div id="sip-results" class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Total Investment</h2>
+                        <p class="text-2xl font-bold text-primary" id="total-investment-result">₹ 0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Total Interest Gained</h2>
+                        <p class="text-2xl font-bold text-gray-900" id="total-interest-result-sip">₹ 0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                        <h2 class="text-sm font-semibold text-gray-500 mb-2 uppercase tracking-wide">Maturity Amount</h2>
+                        <p class="text-2xl font-bold text-gray-900" id="maturity-amount-result">₹ 0</p>
+                    </div>
+                </div>
+
+                <!-- SIP Growth Chart -->
+                <div class="mt-8">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">SIP Growth Chart</h2>
+                    <canvas id="sipChart"></canvas>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 mb-8 border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <div class="border-b pb-4">
+                        <h3 class="font-semibold text-lg text-gray-800">What is SIP?</h3>
+                        <p class="text-gray-600 mt-2">SIP stands for Systematic Investment Plan. It is an investment strategy where a fixed amount is invested in a mutual fund scheme at regular intervals.</p>
+                    </div>
+                    <div class="border-b pb-4">
+                        <h3 class="font-semibold text-lg text-gray-800">How does a SIP work?</h3>
+                        <p class="text-gray-600 mt-2">You invest a fixed amount regularly, which is used to purchase a certain number of units of a mutual fund. This helps in averaging out your cost per unit over time, a concept known as "rupee cost averaging."</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-gray-800">How is my SIP maturity amount calculated?</h3>
+                        <p class="text-gray-600 mt-2">The maturity amount is calculated based on the monthly investment, the investment duration, and the expected annual rate of return. The power of compounding plays a significant role here, as the interest earned also starts earning interest.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Posts -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">SIP vs Lump Sum: Which is Better for Wealth Creation?</h2>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">Discover the pros and cons of SIP and lump sum investments to make an informed choice.</p>
+                    <a href="#" onclick="showPage('blog-sip-vs-lump')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">Understanding Rupee Cost Averaging</h2>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">A detailed guide on how investing a fixed amount regularly helps you navigate market volatility.</p>
+                    <a href="#" onclick="showPage('blog-rupee-averaging')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300">
+                    <h2 class="text-lg font-bold text-gray-900 mb-2">How to Choose the Right Mutual Fund for Your SIP</h2>
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">Essential tips and factors to consider when selecting a mutual fund for your systematic investment plan.</p>
+                    <a href="#" onclick="showPage('blog-choose-mf')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog List Section -->
+        <section id="blog-list" class="page-section hidden">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">FinCalc Blog</h1>
+            <div id="blog-categories-container" class="space-y-12">
+                <!-- Blog categories and posts will be dynamically inserted here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Blog Post Content Sections -->
+        <!-- General Loan Questions -->
+        <section id="blog-what-is-loan" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is a loan and how does it work?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>A <strong>loan</strong> is a financial arrangement where a lender provides a sum of money to a borrower, who agrees to repay the principal amount plus interest over a specified period. It works through a structured process:</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Application:</strong> You apply for a loan with a financial institution (e.g., a bank or NBFC). The lender assesses your creditworthiness.</li>
+                        <li><strong>Sanction:</strong> If approved, the lender sanctions a specific loan amount based on your eligibility.</li>
+                        <li><strong>Disbursal:</strong> The loan amount is transferred to your bank account.</li>
+                        <li><strong>Repayment:</strong> You repay the loan in regular installments, known as EMIs (Equated Monthly Installments), which include both principal and interest. The loan is fully repaid by the end of the agreed tenure.</li>
+                    </ol>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-types-of-loans" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What are the different types of loans available in India?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>In India, loans are broadly categorized into two types: <strong>secured</strong> and <strong>unsecured</strong>. Secured loans require collateral (like a house or car), while unsecured loans do not. Here are some common types:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Home Loan:</strong> For buying or constructing a house. It is a secured loan.</li>
+                        <li><strong>Personal Loan:</strong> For any personal use (e.g., travel, medical emergency). It is an unsecured loan.</li>
+                        <li><strong>Car Loan:</strong> For purchasing a new or used vehicle. The vehicle acts as collateral.</li>
+                        <li><strong>Education Loan:</strong> For funding higher education. Can be secured or unsecured.</li>
+                        <li><strong>Gold Loan:</strong> A secured loan where gold ornaments are used as collateral.</li>
+                        <li><strong>Business Loan:</strong> For business-related expenses. Can be secured or unsecured.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-loan-for-salaried" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Which loan is best for salaried employees?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>For salaried employees, a <strong>personal loan</strong> is often the best choice for meeting urgent financial needs. Banks and NBFCs prefer salaried individuals due to their stable income and predictable cash flow. This often results in quick approvals, competitive interest rates, and minimal documentation.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-loan-eligibility" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How do I check my loan eligibility?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Loan eligibility is determined by a lender based on several key factors. To check your eligibility, you can use a bank's online calculator or follow these steps:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Credit Score:</strong> A CIBIL score of 750 or above significantly improves your chances.</li>
+                        <li><strong>Income:</strong> Your monthly income determines your repayment capacity. Lenders look for a stable source of income.</li>
+                        <li><strong>Age:</strong> Most lenders have an age bracket (e.g., 21-60 years) for loan applicants.</li>
+                        <li><strong>Existing Debt:</strong> A high debt-to-income ratio can negatively impact your eligibility.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-loan-documents-required" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What documents are required to apply for a loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>While specific requirements vary by loan type and lender, a typical set of documents includes:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Identity Proof:</strong> Aadhar Card, PAN Card, Passport, or Voter ID.</li>
+                        <li><strong>Address Proof:</strong> Aadhar Card, Utility Bills (last 3 months), or Passport.</li>
+                        <li><strong>Income Proof:</strong> Latest salary slips (3-6 months), bank statements, and IT returns.</li>
+                        <li><strong>Other Documents:</strong> A filled application form with passport-sized photos. For secured loans, collateral-related documents are also required.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+        
+        <!-- Personal Loans -->
+        <section id="blog-personal-loan-apply" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is a personal loan and how to apply?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>A <strong>personal loan</strong> is an unsecured loan that you can use for any purpose, such as a wedding, travel, or medical emergency. It does not require any collateral. To apply, you can follow these general steps:</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Check Eligibility:</strong> Verify your income and credit score against the lender's criteria.</li>
+                        <li><strong>Gather Documents:</strong> Collect your identity, address, and income proofs.</li>
+                        <li><strong>Apply Online/Offline:</strong> Fill out the application form on the bank's website or visit a branch.</li>
+                        <li><strong>Verification:</strong> The bank will verify your documents and credit history.</li>
+                        <li><strong>Approval & Disbursal:</strong> Once approved, the loan amount is quickly disbursed to your account.</li>
+                    </ol>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-personal-loan-min-salary" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the minimum salary required for a personal loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The minimum salary required for a <strong>personal loan</strong> typically ranges from <strong>₹15,000 to ₹25,000 per month</strong>, depending on the bank and your city of residence. Major metros like Delhi, Mumbai, and Bangalore may have a higher requirement compared to smaller cities. Some banks may also have a minimum work experience requirement.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-personal-loan-low-cibil" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How to get a personal loan with low CIBIL score?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Getting a personal loan with a low CIBIL score can be challenging, but not impossible. Here are some strategies:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Apply for a smaller amount:</strong> Lenders may be willing to take a smaller risk.</li>
+                        <li><strong>Provide collateral:</strong> Though a personal loan is unsecured, offering an asset like gold or property can help.</li>
+                        <li><strong>Apply with a co-applicant:</strong> A family member with a good credit score can act as a co-applicant.</li>
+                        <li><strong>Approach NBFCs:</strong> Some Non-Banking Financial Companies (NBFCs) and fintech lenders have more flexible eligibility criteria.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-personal-loan-lowest-rate" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Which bank offers the lowest interest rate on personal loans?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Interest rates on personal loans are subject to change and depend on various factors, including your credit score, income, and the bank's policies. However, as of mid-2025, some banks generally known for offering competitive personal loan interest rates include <strong>HDFC Bank, ICICI Bank, Axis Bank, and State Bank of India (SBI)</strong>. It's best to compare the current rates on a loan aggregator website or contact multiple banks directly for the most accurate quote based on your profile.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-personal-loan-no-income-proof" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Can I get a personal loan without income proof?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>It is extremely difficult to get a traditional personal loan without income proof, as lenders require it to assess your repayment capacity. However, you might explore these alternative options:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Loan against property or securities:</strong> You can get a loan by pledging a house, shares, or mutual funds as collateral.</li>
+                        <li><strong>Gold loan:</strong> A simple and quick way to get funds by pledging gold.</li>
+                        <li><strong>Borrowing from friends/family:</strong> A informal option that avoids banks and documentation.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <!-- Home Loans -->
+        <section id="blog-home-loan-current-rate" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the current home loan interest rate in India?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>As of mid-2025, home loan interest rates in India typically range from <strong>8.5% to 10.0% per annum</strong>. These rates are subject to change based on the RBI's repo rate and the specific bank's lending policies. Your personal rate will depend on your credit score, loan amount, and repayment tenure.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-home-loan-on-salary" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How much home loan can I get on my salary?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The amount of home loan you can get is directly related to your monthly income and repayment capacity. As a general rule, banks calculate your eligibility by considering a **maximum of 50-60%** of your net monthly income for all loan repayments (including the new home loan EMI). Most lenders offer a loan amount of up to <strong>60 times your net monthly salary</strong>. You can use an online EMI calculator to estimate your eligibility.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-home-loan-best-bank" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Which bank is best for home loans in India?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The "best" bank for a home loan depends on individual needs. However, some of the top banks for home loans in India, known for their competitive interest rates, transparent processes, and good customer service, include <strong>State Bank of India (SBI), HDFC Bank, ICICI Bank, and Axis Bank</strong>. It is always recommended to compare the interest rates, processing fees, and customer reviews of multiple banks before making a decision.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-home-loan-fixed-vs-floating" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the difference between fixed and floating home loan interest rates?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Choosing between a fixed and floating rate is a crucial decision for a home loan. The key difference lies in how the interest rate changes over time:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Fixed Interest Rate:</strong> The interest rate remains constant throughout the loan tenure. This provides stability and makes financial planning easier, as your EMI will not change.</li>
+                        <li><strong>Floating Interest Rate:</strong> The interest rate fluctuates based on market conditions, such as changes in the RBI's repo rate. While this can lead to lower EMIs if rates fall, it also carries the risk of a rate hike, which would increase your EMI.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-home-loan-transfer" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How to transfer my home loan to another bank?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Transferring a home loan to another bank, also known as a balance transfer, is a common practice to get a lower interest rate. The process involves these steps:</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Find a new lender:</strong> Research banks offering a lower interest rate and check your eligibility.</li>
+                        <li><strong>Apply for a transfer:</strong> Submit an application and the necessary documents to the new bank.</li>
+                        <li><strong>Get NOC from current bank:</strong> Request a No Objection Certificate (NOC) and a statement showing your outstanding balance from your current lender.</li>
+                        <li><strong>Loan disbursal:</strong> The new bank will disburse the outstanding amount to your old lender, and your new loan will be active with them.</li>
+                    </ol>
+                </div>
+            </article>
+        </section>
+
+        <!-- Education Loans -->
+        <section id="blog-education-loan-apply" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How to apply for an education loan in India?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Applying for an education loan in India involves a few key steps. It's often a joint application with your parent or guardian as a co-borrower:</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>Choose a course and college:</strong> Get an admission letter from a recognized educational institution.</li>
+                        <li><strong>Gather documents:</strong> Collect your academic records, admission proof, identity/address proofs, and financial documents of the co-borrower.</li>
+                        <li><strong>Compare lenders:</strong> Research and compare interest rates, loan amounts, and repayment terms from various banks.</li>
+                        <li><strong>Apply:</strong> Submit the application form and documents to the chosen bank.</li>
+                        <li><strong>Sanction & Disbursal:</strong> Once approved, the loan amount is disbursed to the institution.</li>
+                    </ol>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-education-loan-max-amount" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the maximum amount of education loan available?</h1>
+                <p class="text-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The maximum education loan amount varies by bank and whether the loan is for domestic or international studies. For studies in India, the loan amount is typically up to <strong>₹10-₹15 lakhs</strong> without collateral. For international studies, it can go up to <strong>₹1.5-₹2 crores</strong>, usually requiring collateral. Lenders typically fund up to 80-90% of the course fee, with the rest being the applicant's margin contribution.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-education-loan-collateral" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Do I need collateral for an education loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Whether you need collateral for an education loan depends on the loan amount:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li>For loans up to <strong>₹4 lakhs</strong>, no collateral or guarantor is required.</li>
+                        <li>For loans between <strong>₹4 lakhs and ₹7.5 lakhs</strong>, a third-party guarantor is often needed, but not always collateral.</li>
+                        <li>For loans <strong>above ₹7.5 lakhs</strong>, most banks mandate collateral, such as a house, a flat, or a non-agricultural land parcel.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-education-loan-no-guarantor" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How to get an education loan without a guarantor?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>An education loan without a guarantor is possible, especially for lower loan amounts. Here are the key points:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Loan amount:</strong> Loans up to ₹4 lakhs generally do not require a guarantor.</li>
+                        <li><strong>Premier institutions:</strong> Some banks offer loans without a guarantor for students admitted to top-tier colleges and universities.</li>
+                        <li><strong>Government schemes:</strong> Schemes like the Vidya Lakshmi portal or the Credit Guarantee Fund Scheme for Education Loans (CGFSEL) can help you find lenders that offer loans without collateral or a guarantor.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-education-loan-repayment" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the repayment period for education loans?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The repayment period for an education loan typically begins after a "moratorium period." This period usually consists of the course duration plus a grace period of 6 to 12 months after the course is completed or after you secure a job. The standard repayment tenure can range from <strong>10 to 15 years</strong>, though it can be extended in certain cases.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Car & Vehicle Loans -->
+        <section id="blog-car-loan-emi-5lakhs" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the EMI for a car loan of ₹5 lakhs?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The EMI for a car loan of ₹5 lakhs depends on the interest rate and the loan tenure. Here's a quick calculation example:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Loan Amount:</strong> ₹5,00,000</li>
+                        <li><strong>Interest Rate:</strong> 9.0% per annum</li>
+                        <li><strong>Loan Tenure:</strong> 5 years (60 months)</li>
+                    </ul>
+                    <p>Using the EMI formula, the approximate monthly EMI would be around <strong>₹10,379</strong>. Use our EMI calculator to get a precise value based on your specific terms.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-car-loan-best-bank" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Which bank gives the best car loan in India?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The best bank for a car loan is one that offers a combination of low interest rates, quick processing, and good customer service. Banks like <strong>HDFC Bank, ICICI Bank, and State Bank of India (SBI)</strong> are generally considered strong contenders for car loans in India. HDFC is known for quick approvals, while SBI offers competitive interest rates. Always compare the rates and processing fees from different lenders before you decide.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-car-loan-bad-credit" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Can I get a car loan with bad credit?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Getting a car loan with a bad credit score (typically below 700) is difficult but not impossible. You can consider these options:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Apply with a co-applicant:</strong> A family member with a strong credit history can increase your chances of approval.</li>
+                        <li><strong>Opt for a used car loan:</strong> Lenders may be more lenient with used car loans, though interest rates might be higher.</li>
+                        <li><strong>Provide a larger down payment:</strong> A larger upfront payment reduces the loan amount, which lowers the risk for the lender.</li>
+                        <li><strong>Approach NBFCs:</strong> Some Non-Banking Financial Companies (NBFCs) have more flexible credit score requirements.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-bike-loan-documents" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What documents are required for a bike loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The documentation for a bike loan is similar to that of a car loan. You will need to provide the following:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Identity Proof:</strong> Aadhar Card, PAN Card, Passport.</li>
+                        <li><strong>Address Proof:</strong> Aadhar Card, Voter ID, Utility Bills.</li>
+                        <li><strong>Age Proof:</strong> Birth Certificate, Class 10th certificate.</li>
+                        <li><strong>Income Proof:</strong> Last 3 months' salary slips, Form 16, or bank statements.</li>
+                        <li><strong>Other:</strong> Duly filled application form and passport-sized photographs.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-vehicle-loan-emi-calc" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How to calculate EMI for a vehicle loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>The EMI for a vehicle loan is calculated using the same standard EMI formula. It depends on three factors: the principal loan amount, the interest rate, and the tenure. The formula is:</p>
+                    <p class="my-4 text-center text-lg font-mono bg-gray-100 p-4 rounded-lg">
+                        $EMI = P \times r \times \frac{(1+r)^n}{(1+r)^n - 1}$
+                    </p>
+                    <p>Where:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li><strong>P</strong> = Principal Loan Amount</li>
+                        <li><strong>r</strong> = Monthly Interest Rate (annual rate / 12 / 100)</li>
+                        <li><strong>n</strong> = Number of Months</li>
+                    </ul>
+                    <p>Using an online vehicle loan EMI calculator is the easiest way to find the exact EMI for your desired loan amount.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Loan Repayment & EMI -->
+        <section id="blog-what-is-emi-calc" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is EMI and how is it calculated?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p><strong>EMI</strong> stands for Equated Monthly Installment. It is a fixed payment amount that a borrower pays to a lender on a specific date each month. The EMI is calculated in a way that the loan is fully paid off by the end of the loan tenure. Each EMI payment consists of both the principal amount and the interest on the outstanding loan balance. In the initial years, the interest component is higher, while the principal component increases over time.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-reduce-personal-loan-emi" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">How to reduce EMI on a personal loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>To reduce the EMI on your personal loan, you can consider these strategies:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Choose a longer tenure:</strong> This is the simplest way to reduce your EMI, as the repayment amount is spread over a longer period. However, this increases the total interest paid.</li>
+                        <li><strong>Negotiate for a lower interest rate:</strong> If your credit score has improved since you took the loan, you might be able to negotiate a lower rate with your bank.</li>
+                        <li><strong>Opt for a balance transfer:</strong> You can transfer your outstanding loan amount to another bank that offers a lower interest rate.</li>
+                        <li><strong>Make a prepayment:</strong> If you have an extra lump sum of money, making a partial prepayment will reduce your principal amount, thereby lowering the interest and potentially your EMI.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-miss-loan-emi" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What happens if I miss a loan EMI?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Missing a loan EMI can have serious consequences. Here's what typically happens:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Penalty Charges:</strong> The bank will charge a late payment fee.</li>
+                        <li><strong>Impact on Credit Score:</strong> The missed payment will be reported to credit bureaus like CIBIL, negatively impacting your credit score.</li>
+                        <li><strong>Recovery Actions:</strong> After a certain period (usually 90 days), the loan is classified as a Non-Performing Asset (NPA), and the bank may initiate legal action to recover the amount, especially for secured loans.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-loan-prepayment" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Can I prepay my loan before tenure ends?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Yes, most banks allow you to prepay your loan, either partially or in full, before the tenure ends. However, they may charge a **prepayment penalty**. For floating-rate home loans and personal loans, the Reserve Bank of India (RBI) has directed banks not to charge a prepayment penalty. For fixed-rate loans, a penalty may apply. Prepaying your loan can help you save a significant amount on interest payments.</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="blog-loan-default-penalty" class="page-section hidden blog-post-content">
+            <article class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-10 border border-gray-200">
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What is the penalty for defaulting on a loan?</h1>
+                <p class="text-gray-600 text-sm mb-6">Published on <time datetime="2025-08-17">August 17, 2025</time></p>
+                <div class="prose max-w-none text-gray-700">
+                    <p>Defaulting on a loan, which means failing to make a payment, has severe consequences beyond just a late fee. The penalties include:</p>
+                    <ul class="list-disc list-inside space-y-2">
+                        <li><strong>Damage to Credit Score:</strong> A loan default will severely damage your credit score, making it very difficult to get a loan in the future.</li>
+                        <li><strong>Legal Action:</strong> Lenders can initiate legal proceedings to recover the outstanding amount. For secured loans, this could lead to the confiscation of the collateral (e.g., your house or car).</li>
+                        <li><strong>Harassment by Recovery Agents:</strong> The bank may appoint recovery agents to collect the debt.</li>
+                    </ul>
+                </div>
+            </article>
+        </section>
+
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-white shadow-inner mt-10 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>&copy; <span id="current-year"></span> FinCalc. All rights reserved.</p>
+            <div class="mt-4 flex flex-wrap justify-center space-x-4">
+                <a href="#" class="hover:text-primary transition duration-300">Privacy Policy</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="hover:text-primary transition duration-300">Terms of Service</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="hover:text-primary transition duration-300">Disclaimer</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="hover:text-primary transition duration-300">Contact Us</a>
+            </div>
+            <p class="mt-4">This website is for informational purposes only. Consult a financial advisor before making any investment decisions.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Page Navigation and Calculations -->
+    <script>
+        // Global variables for Chart.js instance and blog posts
+        let sipChart;
+        const allBlogPosts = [
+            // General Loan Questions
+            { id: 'what-is-loan', title: 'What is a loan and how does it work?', summary: 'A detailed guide on how loans work, from application to repayment.', category: 'General Loan Questions' },
+            { id: 'types-of-loans', title: 'What are the different types of loans available in India?', summary: 'An overview of common loan types like personal, home, and education loans.', category: 'General Loan Questions' },
+            { id: 'loan-for-salaried', title: 'Which loan is best for salaried employees?', summary: 'Discover which loan type is most suitable for salaried individuals.', category: 'General Loan Questions' },
+            { id: 'loan-eligibility', title: 'How do I check my loan eligibility?', summary: 'Learn about the key factors that determine your loan eligibility, including credit score and income.', category: 'General Loan Questions' },
+            { id: 'loan-documents-required', title: 'What documents are required to apply for a loan?', summary: 'A checklist of essential documents needed for most loan applications.', category: 'General Loan Questions' },
+            
+            // Personal Loans
+            { id: 'personal-loan-apply', title: 'What is a personal loan and how to apply?', summary: 'A step-by-step guide to understanding and applying for a personal loan.', category: 'Personal Loans' },
+            { id: 'personal-loan-min-salary', title: 'What is the minimum salary required for a personal loan?', summary: 'Find out the salary requirements for personal loans in India.', category: 'Personal Loans' },
+            { id: 'personal-loan-low-cibil', title: 'How to get a personal loan with low CIBIL score?', summary: 'Strategies to get a loan even if you have a low credit score.', category: 'Personal Loans' },
+            { id: 'personal-loan-lowest-rate', title: 'Which bank offers the lowest interest rate on personal loans?', summary: 'Compare banks to find the most competitive personal loan interest rates.', category: 'Personal Loans' },
+            { id: 'personal-loan-no-income-proof', title: 'Can I get a personal loan without income proof?', summary: 'Explore alternative options for getting a loan without standard income documents.', category: 'Personal Loans' },
+
+            // Home Loans
+            { id: 'home-loan-current-rate', title: 'What is the current home loan interest rate in India?', summary: 'Get the latest information on home loan interest rates from top banks.', category: 'Home Loans' },
+            { id: 'home-loan-on-salary', title: 'How much home loan can I get on my salary?', summary: 'Learn how banks calculate your home loan eligibility based on your income.', category: 'Home Loans' },
+            { id: 'home-loan-best-bank', title: 'Which bank is best for home loans in India?', summary: 'Compare the best banks for home loans based on rates, fees, and service.', category: 'Home Loans' },
+            { id: 'home-loan-fixed-vs-floating', title: 'What is the difference between fixed and floating home loan interest rates?', summary: 'Understand the pros and cons of fixed and floating interest rates.', category: 'Home Loans' },
+            { id: 'home-loan-transfer', title: 'How to transfer my home loan to another bank?', summary: 'A guide to the home loan balance transfer process and its benefits.', category: 'Home Loans' },
+
+            // Education Loans
+            { id: 'education-loan-apply', title: 'How to apply for an education loan in India?', summary: 'A step-by-step guide to applying for an education loan for higher studies.', category: 'Education Loans' },
+            { id: 'education-loan-max-amount', title: 'What is the maximum amount of education loan available?', summary: 'Find out the maximum loan amount you can get for domestic and international studies.', category: 'Education Loans' },
+            { id: 'education-loan-collateral', title: 'Do I need collateral for an education loan?', summary: 'Understand when collateral is required for an education loan.', category: 'Education Loans' },
+            { id: 'education-loan-no-guarantor', title: 'How to get an education loan without a guarantor?', summary: 'Tips on securing an education loan without a guarantor or collateral.', category: 'Education Loans' },
+            { id: 'education-loan-repayment', title: 'What is the repayment period for education loans?', summary: 'Learn about the repayment tenure and moratorium period for education loans.', category: 'Education Loans' },
+
+            // Car & Vehicle Loans
+            { id: 'car-loan-emi-5lakhs', title: 'What is the EMI for a car loan of ₹5 lakhs?', summary: 'Calculate the approximate EMI for a ₹5 lakh car loan with a practical example.', category: 'Car & Vehicle Loans' },
+            { id: 'car-loan-best-bank', title: 'Which bank gives the best car loan in India?', summary: 'A comparison of top banks offering the best car loans in India.', category: 'Car & Vehicle Loans' },
+            { id: 'car-loan-bad-credit', title: 'Can I get a car loan with bad credit?', summary: 'Find out if it\'s possible to get a car loan with a low credit score.', category: 'Car & Vehicle Loans' },
+            { id: 'bike-loan-documents', title: 'What documents are required for a bike loan?', summary: 'A comprehensive list of documents needed to apply for a bike loan.', category: 'Car & Vehicle Loans' },
+            { id: 'vehicle-loan-emi-calc', title: 'How to calculate EMI for a vehicle loan?', summary: 'An explanation of the EMI calculation formula and how it applies to vehicle loans.', category: 'Car & Vehicle Loans' },
+
+            // Loan Repayment & EMI
+            { id: 'what-is-emi-calc', title: 'What is EMI and how is it calculated?', summary: 'A basic guide to understanding EMI and the calculation formula.', category: 'Loan Repayment & EMI' },
+            { id: 'reduce-personal-loan-emi', title: 'How to reduce EMI on a personal loan?', summary: 'Strategies to lower your monthly EMI on an existing personal loan.', category: 'Loan Repayment & EMI' },
+            { id: 'miss-loan-emi', title: 'What happens if I miss a loan EMI?', summary: 'The consequences of missing an EMI and its impact on your financial health.', category: 'Loan Repayment & EMI' },
+            { id: 'loan-prepayment', title: 'Can I prepay my loan before tenure ends?', summary: 'Understand the rules and benefits of prepaying your loan.', category: 'Loan Repayment & EMI' },
+            { id: 'loan-default-penalty', title: 'What is the penalty for defaulting on a loan?', summary: 'The severe financial and legal consequences of defaulting on a loan.', category: 'Loan Repayment & EMI' },
+
+            // The original posts
+            { id: 'emi-reduction', title: 'How to reduce your EMI in India', summary: 'Learn effective strategies to lower your monthly loan installments and save money over time.', category: 'Loan Repayment & EMI' },
+            { id: 'home-loan', title: 'Best Home Loan Interest Rates 2025', summary: 'Compare home loan interest rates from top banks in India for the year 2025.', category: 'Home Loans' },
+            { id: 'sip-vs-lump', title: 'SIP vs Lump Sum: Which is Better for Wealth Creation?', summary: 'Discover the pros and cons of SIP and lump sum investments to make an informed choice.', category: 'SIP & Investment' },
+            { id: 'rupee-averaging', title: 'Understanding Rupee Cost Averaging', summary: 'A detailed guide on how investing a fixed amount regularly helps you navigate market volatility.', category: 'SIP & Investment' },
+            { id: 'choose-mf', title: 'How to Choose the Right Mutual Fund for Your SIP', summary: 'Essential tips and factors to consider when selecting a mutual fund for your systematic investment plan.', category: 'SIP & Investment' }
+        ];
+
+        /**
+         * Hides all page sections and shows the requested one.
+         * @param {string} pageId The ID of the section to display.
+         */
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(pageId).style.display = 'block';
+
+            // Set dynamic title and description
+            let pageTitle = 'FinCalc';
+            let metaDescription = 'Financial Calculators for EMI, SIP, and more. Plan your investments and loans.';
+            switch (pageId) {
+                case 'emi-calculator':
+                    pageTitle = 'Loan EMI Calculator - FinCalc';
+                    metaDescription = 'Use our free EMI calculator to find out your monthly loan installments for home, car, and personal loans.';
+                    break;
+                case 'sip-calculator':
+                    pageTitle = 'SIP Calculator - FinCalc';
+                    metaDescription = 'Estimate the maturity amount of your SIP investments with our easy-to-use SIP calculator.';
+                    break;
+                case 'blog-list':
+                    pageTitle = 'FinCalc Blog - Financial Guides';
+                    metaDescription = 'Read our latest blog posts on financial planning, loans, mutual funds, and more.';
+                    break;
+                case 'home':
+                    pageTitle = 'Loan EMI Calculator & SIP Calculator India - FinCalc';
+                    metaDescription = 'Free Loan EMI Calculator for all Indian Banks and SIP Calculator for Mutual Funds. Calculate EMI, compare loans, and plan your investments.';
+                    break;
+                default:
+                    const blogPost = allBlogPosts.find(post => `blog-${post.id}` === pageId);
+                    if (blogPost) {
+                        pageTitle = `${blogPost.title} - FinCalc Blog`;
+                        metaDescription = blogPost.summary;
+                    }
+                    break;
+            }
+            document.getElementById('page-title').textContent = pageTitle;
+            document.getElementById('meta-description').setAttribute('content', metaDescription);
+        }
+
+        /**
+         * Handles navigation to a specific loan calculator page.
+         * Dynamically updates the page title, description, and FAQ content.
+         * @param {string} loanType The type of loan ('home-loan', 'personal-loan', etc.)
+         */
+        function showLoanPage(loanType) {
+            showPage('loan-calculator-page');
+            const h1 = document.getElementById('loan-calc-h1');
+            const desc = document.getElementById('loan-calc-description');
+            const faqContent = document.getElementById('loan-faq-content-new');
+
+            // Clear previous FAQ content
+            faqContent.innerHTML = '';
+            
+            let title = 'Loan EMI Calculator';
+            let description = 'Calculate your monthly EMI, total interest, and total amount payable for any loan.';
+            let faqs = [];
+
+            switch(loanType) {
+                case 'home-loan':
+                    title = 'Home Loan EMI Calculator';
+                    description = 'Calculate your monthly EMI, total interest, and total amount payable for your dream home loan.';
+                    faqs = [
+                        { q: 'What is a home loan?', a: 'A home loan is a sum of money borrowed from a financial institution or bank to purchase or construct a home.' },
+                        { q: 'Can I get a tax benefit on a home loan?', a: 'Yes, you can avail tax deductions on both the principal and interest components of your home loan under different sections of the Income Tax Act.' }
+                    ];
+                    break;
+                case 'personal-loan':
+                    title = 'Personal Loan EMI Calculator';
+                    description = 'Quickly calculate your monthly EMI for a personal loan without any collateral or security.';
+                    faqs = [
+                        { q: 'What is a personal loan?', a: 'A personal loan is an unsecured loan that can be used for any personal reason, such as wedding expenses, medical bills, or travel.' },
+                        { q: 'What documents are required for a personal loan?', a: 'Generally, you need identity proof, address proof, income proof, and bank statements.' }
+                    ];
+                    break;
+                case 'vehicle-loan':
+                    title = 'Vehicle Loan EMI Calculator';
+                    description = 'Estimate the monthly EMI for your new car or bike loan with this easy-to-use calculator.';
+                    faqs = [
+                        { q: 'What is a vehicle loan?', a: 'A vehicle loan is a secured loan taken to finance the purchase of a new or used vehicle. The vehicle itself serves as collateral.' },
+                        { q: 'How is the interest rate for a vehicle loan determined?', a: 'The interest rate depends on your credit score, the vehicle model, and the loan amount.' }
+                    ];
+                    break;
+                case 'business-loan':
+                    title = 'Business Loan EMI Calculator';
+                    description = 'Calculate the EMI for a business loan to help you expand your business, manage cash flow, or purchase equipment.';
+                    faqs = [
+                        { q: 'What is a business loan?', a: 'A business loan is a loan specifically for business purposes to meet various financial needs like working capital, expansion, or buying machinery.' },
+                        { q: 'What factors are considered for a business loan?', a: 'Lenders consider your business\'s financial history, revenue, credit score, and business plan.' }
+                    ];
+                    break;
+            }
+
+            h1.textContent = title;
+            desc.textContent = description;
+            updateFaqSchema(faqs);
+            renderFaqs(faqs, 'loan-faq-content-new');
+        }
+
+        /**
+         * Renders FAQ items from a given array into a specified container.
+         * @param {Array<Object>} faqs The array of FAQ objects with 'q' and 'a' properties.
+         * @param {string} containerId The ID of the HTML container to render into.
+         */
+        function renderFaqs(faqs, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = ''; // Clear previous content
+            faqs.forEach(faq => {
+                const faqDiv = document.createElement('div');
+                faqDiv.className = 'border-b pb-4';
+                faqDiv.innerHTML = `
+                    <h3 class="font-semibold text-lg text-gray-800">${faq.q}</h3>
+                    <p class="text-gray-600 mt-2">${faq.a}</p>
+                `;
+                container.appendChild(faqDiv);
+            });
+        }
+        
+        /**
+         * Updates the JSON-LD structured data for the FAQPage.
+         * @param {Array<Object>} faqs The array of FAQ objects.
+         */
+        function updateFaqSchema(faqs) {
+            const schemaData = {
+                "@context": "https://schema.org",
+                "@type": "FAQPage",
+                "mainEntity": faqs.map(faq => ({
+                    "@type": "Question",
+                    "name": faq.q,
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": faq.a
+                    }
+                }))
+            };
+            document.getElementById('faq-schema').textContent = JSON.stringify(schemaData, null, 2);
+        }
+
+        /**
+         * Renders the blog posts on the blog list page, categorized by section.
+         */
+        function renderBlogPosts() {
+            const container = document.getElementById('blog-categories-container');
+            container.innerHTML = '';
+
+            const categories = [...new Set(allBlogPosts.map(post => post.category))];
+
+            categories.forEach(category => {
+                const categoryPosts = allBlogPosts.filter(post => post.category === category);
+                if (categoryPosts.length > 0) {
+                    const categorySection = document.createElement('div');
+                    categorySection.className = 'blog-category-section';
+                    categorySection.innerHTML = `
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">${category}</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                    `;
+                    const postGrid = categorySection.querySelector('div');
+
+                    categoryPosts.forEach(post => {
+                        const postElement = document.createElement('div');
+                        postElement.className = 'bg-white rounded-xl shadow-lg p-6 border border-gray-200 hover:shadow-2xl transition-all duration-300';
+                        postElement.innerHTML = `
+                            <h3 class="text-lg font-bold text-gray-900 mb-2">${post.title}</h3>
+                            <p class="text-gray-600 text-sm mb-4 line-clamp-2">${post.summary}</p>
+                            <a href="#" onclick="showPage('blog-${post.id}')" class="text-primary font-semibold hover:underline">Read More &rarr;</a>
+                        `;
+                        postGrid.appendChild(postElement);
+                    });
+                    container.appendChild(categorySection);
+                }
+            });
+        }
+
+
+        // EMI Calculator Logic
+        function calculateEMI() {
+            const principal = parseFloat(document.getElementById('loan-amount').value);
+            const annualRate = parseFloat(document.getElementById('interest-rate').value);
+            const tenure = parseFloat(document.getElementById('loan-tenure').value);
+            const tenureUnit = document.getElementById('tenure-unit').value;
+
+            if (principal > 0 && annualRate >= 0 && tenure > 0) {
+                const monthlyRate = annualRate / 1200;
+                let numMonths = tenure;
+
+                if (tenureUnit === 'years') {
+                    numMonths = tenure * 12;
+                }
+
+                let emi = 0;
+                if (monthlyRate === 0) {
+                    emi = principal / numMonths;
+                } else {
+                    emi = principal * monthlyRate * Math.pow(1 + monthlyRate, numMonths) / (Math.pow(1 + monthlyRate, numMonths) - 1);
+                }
+
+                const totalPayable = emi * numMonths;
+                const totalInterest = totalPayable - principal;
+
+                document.getElementById('emi-result').textContent = `₹ ${emi.toFixed(2)}`;
+                document.getElementById('total-interest-result').textContent = `₹ ${totalInterest.toFixed(2)}`;
+                document.getElementById('total-payable-result').textContent = `₹ ${totalPayable.toFixed(2)}`;
+            } else {
+                document.getElementById('emi-result').textContent = '₹ 0';
+                document.getElementById('total-interest-result').textContent = '₹ 0';
+                document.getElementById('total-payable-result').textContent = '₹ 0';
+            }
+        }
+
+        // New Loan Calculator (for loan-calculator-page)
+        function calculateNewEMI() {
+            const principal = parseFloat(document.getElementById('loan-amount-new').value);
+            const annualRate = parseFloat(document.getElementById('interest-rate-new').value);
+            const tenure = parseFloat(document.getElementById('loan-tenure-new').value);
+            const tenureUnit = document.getElementById('tenure-unit-new').value;
+
+            if (principal > 0 && annualRate >= 0 && tenure > 0) {
+                const monthlyRate = annualRate / 1200;
+                let numMonths = tenure;
+
+                if (tenureUnit === 'years') {
+                    numMonths = tenure * 12;
+                }
+
+                let emi = 0;
+                if (monthlyRate === 0) {
+                    emi = principal / numMonths;
+                } else {
+                    emi = principal * monthlyRate * Math.pow(1 + monthlyRate, numMonths) / (Math.pow(1 + monthlyRate, numMonths) - 1);
+                }
+
+                const totalPayable = emi * numMonths;
+                const totalInterest = totalPayable - principal;
+
+                document.getElementById('emi-result-new').textContent = `₹ ${emi.toFixed(2)}`;
+                document.getElementById('total-interest-result-new').textContent = `₹ ${totalInterest.toFixed(2)}`;
+                document.getElementById('total-payable-result-new').textContent = `₹ ${totalPayable.toFixed(2)}`;
+            } else {
+                document.getElementById('emi-result-new').textContent = '₹ 0';
+                document.getElementById('total-interest-result-new').textContent = '₹ 0';
+                document.getElementById('total-payable-result-new').textContent = '₹ 0';
+            }
+        }
+
+
+        // SIP Calculator Logic
+        function calculateSIP() {
+            const monthlyInvestment = parseFloat(document.getElementById('monthly-investment').value);
+            const annualRate = parseFloat(document.getElementById('expected-rate').value);
+            const durationYears = parseFloat(document.getElementById('duration-years').value);
+
+            if (monthlyInvestment > 0 && annualRate >= 0 && durationYears > 0) {
+                const monthlyRate = annualRate / 100 / 12;
+                const numMonths = durationYears * 12;
+                
+                const totalInvestment = monthlyInvestment * numMonths;
+                
+                let maturityAmount = 0;
+                if (monthlyRate === 0) {
+                    maturityAmount = totalInvestment;
+                } else {
+                    maturityAmount = monthlyInvestment * ((Math.pow(1 + monthlyRate, numMonths) - 1) / monthlyRate) * (1 + monthlyRate);
+                }
+
+                const totalInterest = maturityAmount - totalInvestment;
+
+                document.getElementById('total-investment-result').textContent = `₹ ${totalInvestment.toFixed(2)}`;
+                document.getElementById('total-interest-result-sip').textContent = `₹ ${totalInterest.toFixed(2)}`;
+                document.getElementById('maturity-amount-result').textContent = `₹ ${maturityAmount.toFixed(2)}`;
+                
+                updateSIPChart(monthlyInvestment, monthlyRate, numMonths);
+            } else {
+                document.getElementById('total-investment-result').textContent = '₹ 0';
+                document.getElementById('total-interest-result-sip').textContent = '₹ 0';
+                document.getElementById('maturity-amount-result').textContent = '₹ 0';
+                
+                updateSIPChart(0, 0, 0);
+            }
+        }
+
+        /**
+         * Initializes or updates the Chart.js SIP chart.
+         * @param {number} monthlyInvestment The monthly investment amount.
+         * @param {number} monthlyRate The monthly interest rate.
+         * @param {number} numMonths The total number of months.
+         */
+        function updateSIPChart(monthlyInvestment, monthlyRate, numMonths) {
+            const labels = [];
+            const investedData = [];
+            const valueData = [];
+            let totalInvested = 0;
+            let totalValue = 0;
+
+            for (let i = 1; i <= numMonths; i++) {
+                labels.push(`Year ${Math.ceil(i / 12)}`);
+                totalInvested += monthlyInvestment;
+                totalValue = monthlyInvestment * ((Math.pow(1 + monthlyRate, i) - 1) / monthlyRate) * (1 + monthlyRate);
+
+                investedData.push(totalInvested);
+                valueData.push(totalValue);
+            }
+
+            const ctx = document.getElementById('sipChart').getContext('2d');
+
+            if (sipChart) {
+                sipChart.destroy();
+            }
+
+            sipChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Total Invested',
+                        data: investedData,
+                        backgroundColor: '#4F46E5', // Indigo
+                        borderColor: '#4F46E5',
+                        borderWidth: 1
+                    }, {
+                        label: 'Maturity Value',
+                        data: valueData,
+                        backgroundColor: '#10B981', // Emerald green
+                        borderColor: '#10B981',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Amount (₹)'
+                            },
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    return `₹ ${Math.round(value).toLocaleString('en-IN')}`;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += `₹ ${Math.round(context.parsed.y).toLocaleString('en-IN')}`;
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'SIP Growth Over Time'
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home'); // Show the homepage by default
+            renderBlogPosts();
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            // Event listeners for EMI Calculator
+            document.getElementById('loan-amount').addEventListener('input', calculateEMI);
+            document.getElementById('interest-rate').addEventListener('input', calculateEMI);
+            document.getElementById('loan-tenure').addEventListener('input', calculateEMI);
+            document.getElementById('tenure-unit').addEventListener('change', calculateEMI);
+            
+            // Event listeners for new Loan Calculator (for loan-calculator-page)
+            document.getElementById('loan-amount-new').addEventListener('input', calculateNewEMI);
+            document.getElementById('interest-rate-new').addEventListener('input', calculateNewEMI);
+            document.getElementById('loan-tenure-new').addEventListener('input', calculateNewEMI);
+            document.getElementById('tenure-unit-new').addEventListener('change', calculateNewEMI);
+
+
+            // Event listeners for SIP Calculator
+            document.getElementById('monthly-investment').addEventListener('input', calculateSIP);
+            document.getElementById('expected-rate').addEventListener('input', calculateSIP);
+            document.getElementById('duration-years').addEventListener('input', calculateSIP);
+
+            // FAQ schema update for the main EMI calculator page
+            updateFaqSchema([
+                { q: 'What is EMI?', a: 'EMI stands for Equated Monthly Installment. It is a fixed payment amount made by a borrower to a lender at a specified date each month.' },
+                { q: 'How is EMI calculated?', a: 'The EMI formula is: EMI = [P × r × (1+r)^n] / [(1+r)^n - 1], where P is the principal loan amount, r is the monthly interest rate, and n is the number of months.' },
+                { q: 'What factors affect my EMI?', a: 'The EMI depends on three main factors: the principal loan amount, the interest rate, and the loan tenure. A higher loan amount or interest rate, or a shorter tenure, will result in a higher EMI.' }
+            ]);
+        });
+    </script>
+</body>
+</html>
