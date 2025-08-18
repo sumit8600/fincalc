@@ -10,7 +10,7 @@ import EMICalculator from "./pages/EMICalculator";
 import SIPCalculator from "./pages/SIPCalculator";
 import LoanCalculator from "./pages/LoanCalculator";
 import Blog from "./pages/Blog";
-import NotFound from "@/pages/not-found";
+import NotFound from "./pages/not-found";
 
 function Router() {
   return (
