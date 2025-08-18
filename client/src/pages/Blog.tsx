@@ -1,5 +1,99 @@
 import { useState } from "react";
 
+const FAQSection = () => {
+  const [expandedFAQ, setExpandedFAQ] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      id: 1,
+      question: "What is EMI and how is it calculated?",
+      answer: "EMI (Equated Monthly Installment) is a fixed monthly payment for loans. It's calculated using the formula: EMI = [P × R × (1+R)^N] / [(1+R)^N-1], where P is principal, R is monthly interest rate, and N is tenure in months. EMI includes both principal and interest components."
+    },
+    {
+      id: 2,
+      question: "Which bank offers lowest home loan interest rates?",
+      answer: "Currently, SBI and Bank of Baroda offer competitive rates starting from 8.40-8.50%. However, rates vary based on your credit score, income, and loan amount. Compare offers from multiple banks including HDFC, ICICI, and Axis Bank to find the best deal for your profile."
+    },
+    {
+      id: 3,
+      question: "How to improve loan eligibility?",
+      answer: "Improve loan eligibility by: maintaining credit score above 750, showing stable income for 2+ years, reducing existing EMIs, adding a co-applicant, choosing longer tenure, and maintaining good banking relationship. Avoid multiple loan applications simultaneously."
+    },
+    {
+      id: 4,
+      question: "Documents required for personal loan application",
+      answer: "Essential documents include: Identity proof (Aadhar/PAN), address proof, last 3 salary slips, bank statements (3-6 months), employment certificate, Form 16 or ITR, and passport-size photographs. Requirements may vary by lender."
+    },
+    {
+      id: 5,
+      question: "How to reduce EMI burden effectively?",
+      answer: "Reduce EMI by: making partial prepayments, extending loan tenure, balance transfer to lower rate lender, loan restructuring during financial hardship, or converting to secured loan. Choose the method based on your financial situation."
+    },
+    {
+      id: 6,
+      question: "SIP vs Lump Sum - which is better?",
+      answer: "SIP offers rupee cost averaging and is ideal for regular income earners with market timing uncertainty. Lump sum works better when markets are at low levels and you have large amount available. A hybrid approach often works best."
+    },
+    {
+      id: 7,
+      question: "How to calculate SIP returns?",
+      answer: "SIP returns are calculated using compound annual growth rate (CAGR). Use formula: Final Value = Monthly SIP × [((1 + r)^n - 1) / r] × (1 + r), where r is monthly return rate and n is number of months. Online SIP calculators simplify this calculation."
+    },
+    {
+      id: 8,
+      question: "Best mutual funds for beginners?",
+      answer: "Beginners should start with large-cap equity funds or balanced hybrid funds for stability. Consider index funds like Nifty 50 for low cost and broad market exposure. ELSS funds offer tax benefits under Section 80C. Start with SIPs for disciplined investing."
+    },
+    {
+      id: 9,
+      question: "Tax saving investment options in India",
+      answer: "Section 80C offers ₹1.5 lakh deduction for: ELSS mutual funds, PPF, EPF, NSC, tax-saving FDs, ULIP, and home loan principal. Additionally, Section 80D covers health insurance premiums. Plan investments based on risk tolerance and liquidity needs."
+    },
+    {
+      id: 10,
+      question: "How much emergency fund should I maintain?",
+      answer: "Maintain 6-12 months of expenses as emergency fund. Keep 3-6 months in liquid instruments like savings account or liquid funds, and remaining in short-term FDs or debt funds. This covers job loss, medical emergencies, or unexpected expenses."
+    }
+  ];
+
+  const toggleFAQ = (id: number) => {
+    setExpandedFAQ(expandedFAQ === id ? null : id);
+  };
+
+  return (
+    <div className="space-y-4">
+      {faqs.map((faq) => (
+        <div 
+          key={faq.id} 
+          className="border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition-shadow duration-300"
+        >
+          <button
+            onClick={() => toggleFAQ(faq.id)}
+            className="w-full text-left p-4 bg-gray-50 hover:bg-gray-100 transition-colors duration-200 flex justify-between items-center"
+          >
+            <h3 className="font-semibold text-gray-900 pr-4">{faq.question}</h3>
+            <svg 
+              className={`w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                expandedFAQ === faq.id ? 'rotate-180' : ''
+              }`}
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          {expandedFAQ === faq.id && (
+            <div className="p-4 bg-white border-t border-gray-200 animate-fadeIn">
+              <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const Blog = () => {
   const blogPosts = [
     // General Loan Questions
@@ -833,33 +927,15 @@ The best approach depends on your risk tolerance, available funds, and investmen
         ))}
       </div>
 
-      {/* SEO Footer Section */}
+      {/* Interactive FAQ Section */}
       <div className="mt-16 bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
         <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
           Frequently Asked Financial Questions
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-          <div>
-            <h3 className="font-semibold text-gray-900 mb-3">Popular Loan Questions:</h3>
-            <ul className="space-y-2 text-gray-600">
-              <li>• What is EMI and how is it calculated?</li>
-              <li>• Which bank offers lowest interest rates?</li>
-              <li>• How to improve loan eligibility?</li>
-              <li>• Documents required for loan application</li>
-              <li>• How to reduce EMI burden?</li>
-            </ul>
-          </div>
-          <div>
-            <h3 className="font-semibold text-gray-900 mb-3">Investment & Planning:</h3>
-            <ul className="space-y-2 text-gray-600">
-              <li>• SIP vs Lump Sum investment strategy</li>
-              <li>• How to calculate SIP returns?</li>
-              <li>• Best mutual funds for beginners</li>
-              <li>• Tax saving investment options</li>
-              <li>• Emergency fund planning guide</li>
-            </ul>
-          </div>
-        </div>
+        <p className="text-gray-600 text-center mb-8">
+          Get quick answers to common loan and investment questions
+        </p>
+        <FAQSection />
       </div>
     </div>
   );
