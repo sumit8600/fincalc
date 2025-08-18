@@ -642,42 +642,106 @@ The best approach depends on your risk tolerance, available funds, and investmen
           ← Back to all articles
         </button>
         
-        <article className="bg-white rounded-2xl shadow-lg p-8 border border-gray-200">
+        <article className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-gray-200 max-w-4xl mx-auto">
           <div className={`inline-block px-3 py-1 rounded-full text-sm font-semibold mb-4 ${getCategoryBg(selectedPost.category)} ${getCategoryColor(selectedPost.category)}`}>
             {selectedPost.category}
           </div>
           
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6 leading-tight">
             {selectedPost.title}
           </h1>
           
-          <div className="text-gray-500 mb-6 flex items-center space-x-4">
-            <span>{selectedPost.date}</span>
+          <div className="text-gray-500 mb-8 flex items-center space-x-4 pb-6 border-b border-gray-200">
+            <div className="flex items-center space-x-2">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+              </svg>
+              <span>{selectedPost.date}</span>
+            </div>
             <span>•</span>
-            <span>{selectedPost.readTime}</span>
+            <div className="flex items-center space-x-2">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+              </svg>
+              <span>{selectedPost.readTime}</span>
+            </div>
           </div>
           
-          <img 
-            src={selectedPost.image}
-            alt={selectedPost.title}
-            className="w-full h-64 object-cover rounded-xl mb-8"
-          />
+          <div className="mb-8">
+            <p className="text-xl text-gray-600 leading-relaxed mb-6 font-light italic border-l-4 border-emerald-500 pl-6 bg-gray-50 py-4 rounded-r-lg">
+              {selectedPost.description}
+            </p>
+            <img 
+              src={selectedPost.image}
+              alt={selectedPost.title}
+              className="w-full h-64 object-cover rounded-xl shadow-md"
+            />
+          </div>
           
           <div className="prose prose-lg max-w-none">
-            <div 
-              className="text-gray-700 leading-relaxed space-y-4"
-              dangerouslySetInnerHTML={{ 
-                __html: selectedPost.content?.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                  .replace(/\n\n/g, '</p><p>')
-                  .replace(/^/, '<p>')
-                  .replace(/$/, '</p>')
-                  .replace(/- \*\*(.*?)\*\*:/g, '<li><strong>$1</strong>:')
-                  .replace(/- (.*?):/g, '<li><strong>$1</strong>:')
-                  .replace(/\n- /g, '</li><li>')
-                  .replace(/<li>/g, '<ul><li>')
-                  .replace(/<\/li>(?!\s*<li>)/g, '</li></ul>')
-              }}
-            />
+            <div className="text-gray-800 leading-8 space-y-6 text-lg font-normal">
+              {selectedPost.content?.split('\n\n').map((paragraph: string, index: number) => {
+                // Handle headings (text starting with **)
+                if (paragraph.startsWith('**') && paragraph.endsWith('**')) {
+                  const heading = paragraph.replace(/\*\*/g, '');
+                  return (
+                    <h3 key={index} className="text-2xl font-bold text-gray-900 mt-10 mb-6 border-b-2 border-emerald-500 pb-3 first:mt-0">
+                      {heading}
+                    </h3>
+                  );
+                }
+                
+                // Handle bullet points
+                if (paragraph.includes('- **') || paragraph.includes('- ')) {
+                  const items = paragraph.split('\n- ').filter(item => item.trim());
+                  return (
+                    <ul key={index} className="space-y-4 ml-0 my-6">
+                      {items.map((item, itemIndex) => {
+                        const cleanItem = item.replace(/^- /, '').replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900 font-semibold">$1</strong>');
+                        return (
+                          <li key={itemIndex} className="flex items-start p-3 bg-gray-50 rounded-lg border-l-4 border-emerald-500">
+                            <span className="text-emerald-500 font-bold mr-4 mt-1 text-lg">•</span>
+                            <span className="flex-1" dangerouslySetInnerHTML={{ __html: cleanItem }} />
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  );
+                }
+                
+                // Handle numbered lists
+                if (/^\d+\./.test(paragraph)) {
+                  const items = paragraph.split(/\n\d+\./).filter(item => item.trim());
+                  return (
+                    <ol key={index} className="space-y-4 ml-0 my-6">
+                      {items.map((item, itemIndex) => {
+                        const cleanItem = item.replace(/^\d+\.\s*/, '').replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900 font-semibold">$1</strong>');
+                        return (
+                          <li key={itemIndex} className="flex items-start p-3 bg-gradient-to-r from-emerald-50 to-green-50 rounded-lg border-l-4 border-emerald-500">
+                            <span className="text-emerald-600 font-bold mr-4 min-w-8 h-8 bg-emerald-500 text-white rounded-full flex items-center justify-center text-sm">{itemIndex + 1}</span>
+                            <span className="flex-1 pt-1" dangerouslySetInnerHTML={{ __html: cleanItem }} />
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  );
+                }
+                
+                // Handle regular paragraphs
+                if (paragraph.trim()) {
+                  const formattedParagraph = paragraph
+                    .replace(/\*\*(.*?)\*\*/g, '<strong class="text-gray-900 font-semibold">$1</strong>')
+                    .replace(/₹/g, '<span class="text-emerald-600 font-semibold">₹</span>')
+                    .replace(/(\d+[\.\-]\d+%)/g, '<span class="font-semibold text-indigo-600">$1</span>');
+                  
+                  return (
+                    <p key={index} className="text-gray-700 leading-relaxed mb-6 text-justify" dangerouslySetInnerHTML={{ __html: formattedParagraph }} />
+                  );
+                }
+                
+                return null;
+              })}
+            </div>
           </div>
           
           <div className="mt-8 p-6 bg-gray-50 rounded-xl border border-gray-200">
